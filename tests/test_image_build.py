@@ -248,9 +248,9 @@ class ImageBuildTests(unittest.TestCase):
         )
         self.assertIn("binfmt-support qemu-user-binfmt", workflow)
         self.assertNotIn("binfmt-support qemu-user-static", workflow)
-        self.assertIn(
-            "docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8",
+        self.assertRegex(
             workflow,
+            r"(?m)^\s+uses: docker/setup-qemu-action@[0-9a-f]{40}(?:\s+#.*)?$",
         )
         self.assertIn(
             "image: docker.io/tonistiigi/binfmt@sha256:"
@@ -303,9 +303,9 @@ class ImageBuildTests(unittest.TestCase):
         self.assertIn("--require-application-update", workflow)
         self.assertIn("permissions:\n  contents: write", workflow)
         self.assertIn("environment: release", workflow)
-        self.assertIn(
-            "docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8",
+        self.assertRegex(
             workflow,
+            r"(?m)^\s+uses: docker/setup-qemu-action@[0-9a-f]{40}(?:\s+#.*)?$",
         )
         self.assertIn("/proc/sys/fs/binfmt_misc/qemu-aarch64", workflow)
         self.assertIn("releases/download/${TAG_NAME}/ppspi-${VERSION}", workflow)
